@@ -208,8 +208,10 @@ if (typeof document !== "undefined") {
           <p class="small">${hi ? "Haan bolne par WhatsApp khulega, message likha milega. Bhejna aapke haath me rahega." : "On Yes, WhatsApp opens with the message typed. Sending stays in your hands."}</p>`);
         speak(hi ? `${who} ko message: ${text}. Bheju? Haan boliye.` : `Message to ${who}: ${text}. Shall I send? Say yes.`);
         askHaan(el, () => {
-          window.open("https://wa.me/?text=" + encodeURIComponent(text), "_blank");
-          reply(hi ? "WhatsApp khul gaya hai, message likha hai. Bhejne wala button dabaiye." : "WhatsApp is open with your message typed. Tap send.");
+          reply(hi ? "Neeche wala hara button dabaiye, WhatsApp khul jayega, message likha milega. Phir bhejne wala button dabaiye."
+                   : "Tap the green button below, WhatsApp opens with your message typed. Then tap send.",
+            `<h2>💬 ${who}</h2><p>"${text}"</p>
+             <div class="actions"><a class="open" target="_blank" href="https://wa.me/?text=${encodeURIComponent(text)}">WhatsApp par bhejo</a></div>`);
         }); return;
       }
       case "call": {
