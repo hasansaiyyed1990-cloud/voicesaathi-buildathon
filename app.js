@@ -51,8 +51,8 @@ function parseCommand(raw) {
   if (/^(haan|han|yes|ok|okay|theek hai|thik hai|kar do|kardo|bhej do|bhejdo)$/.test(t)) return { intent: "confirm_yes" };
   if (/^(nahi|nahin|no|mat karo|ruk|ruko|cancel|band karo)$/.test(t)) return { intent: "confirm_no" };
   if (has(t, ["sos", "madad", "bachao", "emergency", "help me", "gir gaya", "gir gayi"])) return { intent: "sos" };
-  if (has(t, ["samay", "time kya", "kitne baje", "what time", "current time"])) return { intent: "time" };
-  if (has(t, ["aaj ki tareekh", "date kya", "what date", "aaj ka din", "which day"])) return { intent: "date" };
+  if (has(t, ["samay", "time kya", "time batao", "kitne baje", "kitna time", "what time", "current time"])) return { intent: "time" };
+  if (has(t, ["aaj ki tareekh", "aaj ki tarikh", "tareekh kya", "tarikh kya", "date kya", "what date", "aaj ka din", "aaj kaun sa din", "aaj konsa din", "kaun sa din hai", "konsa din hai", "aaj kya din", "din kya hai", "which day", "what day"])) return { intent: "date" };
   if (has(t, ["mausam", "weather", "baarish", "barish", "garmi", "thand"])) return { intent: "weather" };
   if (has(t, ["namaste", "hello", "hi ", "salaam", "good morning", "good evening"]) && t.length < 30) return { intent: "greet" };
   if (has(t, ["shukriya", "dhanyavaad", "thank"])) return { intent: "thanks" };
@@ -278,8 +278,14 @@ if (typeof document !== "undefined") {
       <p class="sample">⚠️ SAMPLE ${hi ? "daam hai — asli daam app judne par dikhega" : "prices — real prices show when apps are connected"}</p>`);
     speak(hi ? `${entry.label} sabse sasta ${best[0]} par hai, kul ${best[1] + best[2]} rupaye, sample daam. Cart me dalu? Haan boliye.`
              : `${entry.label} is cheapest on ${best[0]}, total ${best[1] + best[2]} rupees, sample price. Add to cart? Say yes.`);
-    askHaan(el, () => reply(hi ? `Cart taiyaar hai: ${entry.label}, ${best[0]}, ₹${best[1] + best[2]} (sample). Order ka aakhri button aap dabayenge.`
-                                 : `Cart ready: ${entry.label}, ${best[0]}, ₹${best[1] + best[2]} (sample). You tap the final order button.`));
+    askHaan(el, () => {
+      const q = encodeURIComponent(entry.label.split("/")[0].trim());
+      reply(hi ? `Cart taiyaar hai: ${entry.label}, ${best[0]}, ₹${best[1] + best[2]} (sample). Neeche dabaiye, Blinkit khul jayega. Order ka aakhri button aap dabayenge.`
+               : `Cart ready: ${entry.label}, ${best[0]}, ₹${best[1] + best[2]} (sample). Tap below to open Blinkit. You tap the final order button.`,
+        `<h2>🛒 ${entry.label}</h2><p>${best[0]} — ₹${best[1] + best[2]} (sample)</p>
+         <div class="actions"><a class="open" target="_blank" href="https://blinkit.com/s/?q=${q}">Blinkit kholo</a>
+         <a class="open" target="_blank" href="https://www.zeptonow.com/search?query=${q}">Zepto kholo</a></div>`);
+    });
   }
 
   async function weather() {
