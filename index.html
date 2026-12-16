@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b3d2e">
+<title>VoiceSaathi — Boliye, kaam ho jayega</title>
+<link rel="manifest" href="manifest.json">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header>
+  <div>
+    <h1>VoiceSaathi</h1>
+    <p id="tagline">Boliye, aur kaam ho jayega</p>
+  </div>
+  <button id="langBtn" aria-label="Language badlein">हिंदी / EN</button>
+</header>
+
+<main id="feed" aria-live="polite">
+  <section class="card welcome">
+    <h2 id="welcomeTitle">Namaste 🙏</h2>
+    <p id="welcomeText">Side wala bada mic dabaiye aur boliye. Padhna ya type karna nahi hai.</p>
+    <div class="examples" id="examples"></div>
+  </section>
+</main>
+
+<form id="typeForm">
+  <input id="typeInput" autocomplete="off" placeholder="Ya yahan likhiye…">
+  <button type="submit" aria-label="Bhejein">➤</button>
+</form>
+
+<button id="micBtn" aria-label="Bolne ke liye dabaiye">
+  <span class="mic-icon">🎤</span>
+  <span id="micLabel">Boliye</span>
+</button>
+<div id="guide" hidden><div id="guideRing"></div><div id="guideText"></div></div>
+
+<script src="app.js"></script>
+</body>
+</html>
